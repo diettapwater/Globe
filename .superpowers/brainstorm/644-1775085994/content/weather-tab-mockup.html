@@ -1,0 +1,144 @@
+<h2>Weather tab + radar scrubber mockup</h2>
+<p class="subtitle">This is what the panel will look like. Does the layout feel right?</p>
+
+<div style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
+
+  <!-- Left: full panel mockup -->
+  <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;width:220px;font-size:12px;color:#c9d1d9;overflow:hidden;">
+    <!-- Tab bar -->
+    <div style="display:flex;border-bottom:1px solid #30363d;">
+      <div style="flex:1;text-align:center;padding:8px 4px;color:#8b949e;cursor:pointer;font-size:11px;">INTEL</div>
+      <div style="flex:1;text-align:center;padding:8px 4px;color:#58a6ff;border-bottom:2px solid #58a6ff;font-size:11px;font-weight:bold;">WEATHER</div>
+      <div style="flex:1;text-align:center;padding:8px 4px;color:#8b949e;cursor:pointer;font-size:11px;">POWER</div>
+    </div>
+
+    <!-- Weather layers list -->
+    <div style="padding:8px;">
+      <!-- Radar row with active indicator -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 4px;background:#161b22;border-radius:4px;margin-bottom:4px;border:1px solid #58a6ff33;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span>🌧</span>
+          <span style="color:#e6edf3;">Radar</span>
+        </div>
+        <div style="width:28px;height:16px;background:#58a6ff;border-radius:8px;position:relative;">
+          <div style="width:12px;height:12px;background:white;border-radius:50%;position:absolute;right:2px;top:2px;"></div>
+        </div>
+      </div>
+      <!-- Satellite -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 4px;border-radius:4px;margin-bottom:4px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span>🛰</span>
+          <span style="color:#8b949e;">Satellite</span>
+        </div>
+        <div style="width:28px;height:16px;background:#30363d;border-radius:8px;position:relative;">
+          <div style="width:12px;height:12px;background:#8b949e;border-radius:50%;position:absolute;left:2px;top:2px;"></div>
+        </div>
+      </div>
+      <!-- Alerts ON -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 4px;background:#161b22;border-radius:4px;margin-bottom:4px;border:1px solid #58a6ff33;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span>⚠️</span>
+          <span style="color:#e6edf3;">NWS Alerts</span>
+        </div>
+        <div style="width:28px;height:16px;background:#58a6ff;border-radius:8px;position:relative;">
+          <div style="width:12px;height:12px;background:white;border-radius:50%;position:absolute;right:2px;top:2px;"></div>
+        </div>
+      </div>
+      <!-- Lightning -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 4px;border-radius:4px;margin-bottom:4px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span>⚡</span>
+          <span style="color:#8b949e;">Lightning</span>
+        </div>
+        <div style="width:28px;height:16px;background:#30363d;border-radius:8px;position:relative;">
+          <div style="width:12px;height:12px;background:#8b949e;border-radius:50%;position:absolute;left:2px;top:2px;"></div>
+        </div>
+      </div>
+      <!-- Tropical Storms -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 4px;border-radius:4px;margin-bottom:4px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span>🌀</span>
+          <span style="color:#8b949e;">Tropical Storms</span>
+        </div>
+        <div style="width:28px;height:16px;background:#30363d;border-radius:8px;position:relative;">
+          <div style="width:12px;height:12px;background:#8b949e;border-radius:50%;position:absolute;left:2px;top:2px;"></div>
+        </div>
+      </div>
+      <!-- SPC Outlooks -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 4px;border-radius:4px;margin-bottom:4px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span>🌩</span>
+          <span style="color:#8b949e;">SPC Outlooks</span>
+        </div>
+        <div style="width:28px;height:16px;background:#30363d;border-radius:8px;position:relative;">
+          <div style="width:12px;height:12px;background:#8b949e;border-radius:50%;position:absolute;left:2px;top:2px;"></div>
+        </div>
+      </div>
+      <!-- Wind -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 4px;border-radius:4px;margin-bottom:4px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span>💨</span>
+          <span style="color:#8b949e;">Wind Particles</span>
+        </div>
+        <div style="width:28px;height:16px;background:#30363d;border-radius:8px;position:relative;">
+          <div style="width:12px;height:12px;background:#8b949e;border-radius:50%;position:absolute;left:2px;top:2px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Radar timeline scrubber (shows when Radar is ON) -->
+    <div style="border-top:1px solid #30363d;padding:8px;background:#0d1117;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <span style="color:#58a6ff;font-size:11px;">⏱ RADAR LOOP</span>
+        <span style="color:#8b949e;font-size:10px;">-45 min</span>
+      </div>
+      <!-- Timeline bar -->
+      <div style="background:#21262d;height:6px;border-radius:3px;position:relative;margin-bottom:8px;">
+        <div style="background:#58a6ff;height:6px;border-radius:3px;width:75%;"></div>
+        <div style="width:12px;height:12px;background:white;border-radius:50%;position:absolute;left:75%;top:-3px;transform:translateX(-50%);border:2px solid #58a6ff;"></div>
+      </div>
+      <!-- Play controls -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;">
+        <button style="background:none;border:none;color:#8b949e;cursor:pointer;font-size:14px;">⏮</button>
+        <button style="background:#58a6ff;border:none;color:white;cursor:pointer;font-size:14px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;">⏸</button>
+        <button style="background:none;border:none;color:#8b949e;cursor:pointer;font-size:14px;">⏭</button>
+        <span style="color:#8b949e;font-size:10px;margin-left:4px;">LIVE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Power tab mockup -->
+  <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;width:220px;font-size:12px;color:#c9d1d9;overflow:hidden;">
+    <div style="display:flex;border-bottom:1px solid #30363d;">
+      <div style="flex:1;text-align:center;padding:8px 4px;color:#8b949e;font-size:11px;">INTEL</div>
+      <div style="flex:1;text-align:center;padding:8px 4px;color:#8b949e;font-size:11px;">WEATHER</div>
+      <div style="flex:1;text-align:center;padding:8px 4px;color:#f85149;border-bottom:2px solid #f85149;font-size:11px;font-weight:bold;">POWER</div>
+    </div>
+    <div style="padding:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 4px;background:#161b22;border-radius:4px;margin-bottom:8px;border:1px solid #f8514933;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span>🔴</span>
+          <span style="color:#e6edf3;">US Outages</span>
+        </div>
+        <div style="width:28px;height:16px;background:#f85149;border-radius:8px;position:relative;">
+          <div style="width:12px;height:12px;background:white;border-radius:50%;position:absolute;right:2px;top:2px;"></div>
+        </div>
+      </div>
+      <!-- Legend -->
+      <div style="background:#161b22;border-radius:4px;padding:8px;">
+        <div style="color:#8b949e;font-size:10px;margin-bottom:6px;">CUSTOMERS AFFECTED</div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <div style="display:flex;align-items:center;gap:8px;"><div style="width:16px;height:8px;background:#1a472a;border-radius:2px;"></div><span style="color:#8b949e;">&lt;0.1%</span></div>
+          <div style="display:flex;align-items:center;gap:8px;"><div style="width:16px;height:8px;background:#d4a017;border-radius:2px;"></div><span style="color:#8b949e;">0.1–1%</span></div>
+          <div style="display:flex;align-items:center;gap:8px;"><div style="width:16px;height:8px;background:#e05a00;border-radius:2px;"></div><span style="color:#8b949e;">1–5%</span></div>
+          <div style="display:flex;align-items:center;gap:8px;"><div style="width:16px;height:8px;background:#c0392b;border-radius:2px;"></div><span style="color:#8b949e;">&gt;5%</span></div>
+          <div style="display:flex;align-items:center;gap:8px;"><div style="width:16px;height:8px;background:#7b2d8b;border-radius:2px;"></div><span style="color:#8b949e;">&gt;20% — major event</span></div>
+        </div>
+      </div>
+      <div style="margin-top:8px;color:#8b949e;font-size:10px;text-align:center;">Updates every 15 min · PowerOutage.us</div>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:20px;">Left = Weather tab (Radar ON, scrubber visible). Right = Power tab with outage legend. Does this look right?</p>

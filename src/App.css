@@ -1,0 +1,299 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body, #root { width: 100%; height: 100%; overflow: hidden; background: #000; }
+
+.app { width: 100vw; height: 100vh; position: relative; font-family: 'Courier New', monospace; }
+
+/* ── Map ─────────────────────────────────────────────────────────────────── */
+.map { position: absolute; inset: 0; }
+
+/* ── Top style bar ───────────────────────────────────────────────────────── */
+.style-bar {
+  position: absolute;
+  top: 16px; left: 50%; transform: translateX(-50%);
+  z-index: 10;
+  display: flex; align-items: center; gap: 4px;
+  background: rgba(0,0,0,0.7);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 6px 10px;
+  backdrop-filter: blur(8px);
+}
+
+.app-title {
+  font-size: 14px; font-weight: bold; letter-spacing: 0.3em;
+  color: #00aaff; margin-right: 10px;
+  text-shadow: 0 0 12px #00aaff80;
+}
+
+.style-btn {
+  padding: 5px 12px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.45);
+  font-family: 'Courier New', monospace;
+  font-size: 11px; letter-spacing: 0.05em;
+  cursor: pointer; text-transform: capitalize;
+  transition: all 0.15s;
+}
+.style-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.style-btn.active {
+  background: rgba(0,170,255,0.2);
+  border-color: rgba(0,170,255,0.6);
+  color: #00aaff;
+}
+
+/* ── Layer panel ─────────────────────────────────────────────────────────── */
+.layer-panel {
+  position: absolute;
+  top: 64px; left: 16px;
+  z-index: 10;
+  display: flex; flex-direction: column; gap: 3px;
+  width: 210px;
+}
+
+.layer-btn {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px;
+  background: rgba(0,0,0,0.72);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.5);
+  cursor: pointer; width: 100%;
+  font-family: 'Courier New', monospace;
+  font-size: 11px; letter-spacing: 0.04em;
+  transition: all 0.15s;
+  backdrop-filter: blur(6px);
+  text-align: left;
+}
+.layer-btn:hover { background: rgba(0,0,0,0.88); border-color: rgba(255,255,255,0.22); color: #fff; }
+.layer-btn.on {
+  background: rgba(0,0,0,0.85);
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  color: #fff;
+}
+.layer-btn.loading { opacity: 0.6; animation: pulse 1s infinite; }
+
+.l-icon { font-size: 14px; width: 18px; text-align: center; flex-shrink: 0; }
+.l-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.l-label { font-size: 11px; }
+.l-count { font-size: 9px; color: rgba(255,255,255,0.35); }
+.l-dot {
+  width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+  background: rgba(255,255,255,0.2);
+  transition: all 0.2s;
+}
+.l-dot.dot-on {
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+}
+.settings-row { margin-top: 6px; border-color: rgba(255,255,255,0.06); }
+
+/* ── Mapbox popup ────────────────────────────────────────────────────────── */
+.mapboxgl-popup-content {
+  background: rgba(8, 12, 20, 0.97) !important;
+  border: 1px solid rgba(0,170,255,0.35) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  color: #fff !important;
+  font-family: 'Courier New', monospace !important;
+  font-size: 12px !important;
+  min-width: 180px;
+}
+.mapboxgl-popup-tip { border-top-color: rgba(0,170,255,0.35) !important; }
+.mapboxgl-popup-close-button {
+  color: rgba(255,255,255,0.4) !important;
+  font-size: 16px !important;
+  padding: 4px 8px !important;
+}
+.pop-title {
+  padding: 10px 30px 8px 12px;
+  font-weight: bold; font-size: 13px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  color: #fff;
+}
+.pop-row {
+  display: flex; justify-content: space-between;
+  padding: 4px 12px;
+  color: rgba(255,255,255,0.5);
+}
+.pop-row b { color: #fff; }
+.pop-thumb {
+  display: block; width: 100%; height: 140px;
+  object-fit: cover;
+}
+.pop-link {
+  display: block; padding: 8px 12px;
+  color: #00ff88; text-decoration: none; font-size: 11px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.pop-link:hover { color: #fff; }
+.pop-badge {
+  display: inline-block; margin: 4px 12px 8px;
+  background: rgba(255,100,0,0.2); border: 1px solid rgba(255,100,0,0.5);
+  color: #ff9944; font-size: 10px; padding: 2px 6px;
+}
+
+/* ── Settings dialog ─────────────────────────────────────────────────────── */
+.overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 20;
+}
+.dialog {
+  background: #080c14;
+  border: 1px solid rgba(0,170,255,0.4);
+  padding: 28px; width: 420px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.dialog h2 { font-size: 16px; letter-spacing: 0.15em; color: #00aaff; margin-bottom: 4px; }
+.field-label { font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 0.05em; }
+.field-label a { color: #00aaff; }
+.field {
+  width: 100%; padding: 9px 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff; font-family: 'Courier New', monospace; font-size: 12px;
+  outline: none;
+}
+.field:focus { border-color: rgba(0,170,255,0.5); }
+.dialog-row { display: flex; gap: 8px; margin-top: 4px; }
+.btn {
+  padding: 8px 18px;
+  background: rgba(0,170,255,0.15);
+  border: 1px solid rgba(0,170,255,0.45);
+  color: #00aaff; font-family: 'Courier New', monospace;
+  font-size: 12px; letter-spacing: 0.06em; cursor: pointer;
+  transition: background 0.15s;
+}
+.btn:hover { background: rgba(0,170,255,0.28); }
+.btn.ghost { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.15); color: rgba(255,255,255,0.45); }
+.btn.ghost:hover { background: rgba(255,255,255,0.09); color: #fff; }
+
+@keyframes pulse { 0%,100% { opacity:0.6 } 50% { opacity:1 } }
+
+/* ── Panel tabs ───────────────────────────────────────────────────────────── */
+.panel-tabs {
+  display: flex;
+  border-bottom: 1px solid #30363d;
+  margin-bottom: 6px;
+}
+
+.panel-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #8b949e;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 7px 2px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.panel-tab:hover { color: #c9d1d9; }
+.panel-tab.active.tab-intel   { color: #58a6ff; border-bottom-color: #58a6ff; }
+.panel-tab.active.tab-weather { color: #58a6ff; border-bottom-color: #58a6ff; }
+.panel-tab.active.tab-power   { color: #f85149; border-bottom-color: #f85149; }
+
+.tab-placeholder {
+  color: #8b949e;
+  font-size: 11px;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+/* ── Radar scrubber ───────────────────────────────────────────────────────── */
+.radar-scrubber {
+  background: #0d1117;
+  border-top: 1px solid #30363d;
+  margin-top: 4px;
+  padding: 8px;
+}
+.radar-scrubber-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.radar-label {
+  color: #58a6ff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.radar-time { color: #8b949e; font-size: 10px; }
+.radar-timeline {
+  width: 100%;
+  height: 4px;
+  accent-color: #58a6ff;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.radar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.radar-btn {
+  background: none;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  color: #8b949e;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 3px 7px;
+  transition: background 0.1s, color 0.1s;
+}
+.radar-btn:hover { background: #21262d; color: #c9d1d9; }
+.radar-play {
+  background: #58a6ff;
+  border-color: #58a6ff;
+  color: white;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.radar-play:hover { background: #79b8ff; }
+.radar-live { font-size: 9px; letter-spacing: 0.05em; font-weight: 600; }
+
+/* ── Power outage legend ──────────────────────────────────────────────────── */
+.outage-legend {
+  background: #161b22;
+  border-radius: 4px;
+  margin: 8px 0 4px;
+  padding: 8px;
+}
+.outage-legend-title {
+  color: #8b949e;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+.outage-legend-row {
+  align-items: center;
+  color: #8b949e;
+  display: flex;
+  font-size: 11px;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.outage-swatch {
+  border-radius: 2px;
+  display: inline-block;
+  height: 10px;
+  width: 18px;
+  flex-shrink: 0;
+}
+.outage-source {
+  color: #484f58;
+  font-size: 10px;
+  margin-top: 6px;
+  text-align: center;
+}

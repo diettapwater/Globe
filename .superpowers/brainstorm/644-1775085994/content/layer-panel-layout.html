@@ -1,0 +1,56 @@
+<h2>How should the new layers fit into the UI?</h2>
+<p class="subtitle">You have 8 existing layers. We're adding ~6 weather layers + power outages. How should they be organized?</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Single panel, grouped sections</h3>
+      <p>Keep one layer panel. Add collapsible "Weather" and "Power" sections below the existing layers. Clean, familiar, no extra clicks.</p>
+      <div style="margin-top:10px;background:#111;border-radius:6px;padding:10px;font-size:12px;color:#aaa;">
+        <div style="color:#4af;font-weight:bold;margin-bottom:4px;">▼ INFRASTRUCTURE (8)</div>
+        <div style="padding-left:10px;opacity:0.6">Cables · Flights · Power Plants · ...</div>
+        <div style="color:#4af;font-weight:bold;margin:6px 0 4px;">▼ WEATHER (6)</div>
+        <div style="padding-left:10px;opacity:0.6">Radar · Alerts · Lightning · Storms · Wind · Satellite</div>
+        <div style="color:#4af;font-weight:bold;margin:6px 0 4px;">▼ POWER OUTAGES (1)</div>
+        <div style="padding-left:10px;opacity:0.6">US County Outages</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Tab bar at top of panel</h3>
+      <p>Panel gets tabs: "Intel" (existing) | "Weather" | "Power". Switch between views. Keeps each section focused and uncluttered.</p>
+      <div style="margin-top:10px;background:#111;border-radius:6px;padding:10px;font-size:12px;color:#aaa;">
+        <div style="display:flex;gap:8px;margin-bottom:8px;">
+          <span style="background:#222;border:1px solid #333;padding:3px 10px;border-radius:4px;opacity:0.5">Intel</span>
+          <span style="background:#1a3a5c;border:1px solid #4af;padding:3px 10px;border-radius:4px;color:#4af">Weather</span>
+          <span style="background:#222;border:1px solid #333;padding:3px 10px;border-radius:4px;opacity:0.5">Power</span>
+        </div>
+        <div style="opacity:0.6;padding-left:4px">Radar · Alerts · Lightning<br>Tropical Storms · Wind · Satellite</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Dedicated weather HUD</h3>
+      <p>Separate floating panel for weather — positioned bottom-left like a meteorologist workstation. Main layer panel stays unchanged. Weather gets its own timeline scrubber and controls.</p>
+      <div style="margin-top:10px;background:#111;border-radius:6px;padding:10px;font-size:12px;color:#aaa;">
+        <div style="display:flex;gap:8px;">
+          <div style="flex:1;background:#0d1117;border:1px solid #333;border-radius:4px;padding:6px;opacity:0.7">
+            <div style="color:#4af;font-size:10px;margin-bottom:4px">LAYERS</div>
+            <div>Cables · Flights<br>Power Plants ...</div>
+          </div>
+          <div style="flex:1;background:#0d1117;border:1px solid #4af;border-radius:4px;padding:6px;">
+            <div style="color:#4af;font-size:10px;margin-bottom:4px">⛈ WEATHER</div>
+            <div>Radar ◉<br>Alerts ◉<br>Lightning ◎<br>▶ ── ──</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
